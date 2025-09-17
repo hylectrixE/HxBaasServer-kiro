@@ -1,0 +1,93 @@
+/* Global scrolling styles for HylectrixEnergy Dashboard */
+
+/* Ensure the root elements allow scrolling */
+html, body {
+  height: 100%;
+  overflow: hidden; /* Prevent body scroll, let main content handle it */
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Main content area scrolling */
+.main-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+/* Custom scrollbar styles for webkit browsers */
+.main-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Ensure page content can scroll */
+.page-content {
+  min-height: 100%;
+  padding-bottom: 20px; /* Add some bottom padding for better UX */
+}
+
+/* Fix for Material-UI components that might interfere with scrolling */
+.MuiBox-root {
+  /* Ensure boxes don't prevent scrolling */
+  overflow: visible;
+}
+
+/* Specific fixes for form elements */
+.MuiTextField-root {
+  margin-bottom: 16px;
+}
+
+/* Ensure dialogs and modals can scroll if needed */
+.MuiDialog-paper {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Fix for embedded iframes */
+iframe {
+  border: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive scrolling adjustments */
+@media (max-width: 768px) {
+  .page-content {
+    padding-bottom: 40px; /* More padding on mobile */
+  }
+}
+
+/* Utility classes for scrolling control */
+.scroll-auto {
+  overflow: auto;
+}
+
+.scroll-y-auto {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.scroll-hidden {
+  overflow: hidden;
+}
+
+.scroll-visible {
+  overflow: visible;
+}

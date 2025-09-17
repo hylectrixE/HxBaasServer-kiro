@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environment Debug</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #fff; }
+        .env-var { margin: 10px 0; padding: 10px; background: #333; border-radius: 4px; }
+        .value { color: #4CAF50; }
+        .undefined { color: #f44336; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Vite Environment Variables Debug</h1>
+    <div id="env-vars"></div>
+    
+    <script type="module">
+        const envVars = [
+            'VITE_THINGSBOARD_HOST',
+            'VITE_THINGSBOARD_URL', 
+            'VITE_THINGSBOARD_API_URL',
+            'VITE_API_BASE_URL',
+            'VITE_APP_NAME',
+            'VITE_ENVIRONMENT'
+        ];
+        
+        const container = document.getElementById('env-vars');
+        
+        envVars.forEach(varName => {
+            const value = import.meta.env[varName];
+            const div = document.createElement('div');
+            div.className = 'env-var';
+            div.innerHTML = `
+                <strong>${varName}:</strong> 
+                <span class="${value ? 'value' : 'undefined'}">
+                    ${value || 'undefined'}
+                </span>
+            `;
+            container.appendChild(div);
+        });
+        
+        // Also log to console
+        console.log('🔍 Vite Environment Variables:');
+        envVars.forEach(varName => {
+            console.log(`${varName}:`, import.meta.env[varName]);
+        });
+        
+        // Test the URL resolution logic
+        const getThingsBoardUrl = () => {
+            const host = import.meta.env.VITE_THINGSBOARD_HOST || 'localhost:8080';
+            const protocol = host.includes('demo.thingsboard.io') ? 'https' : 'http';
+            return import.meta.env.VITE_THINGSBOARD_URL || `${protocol}://${host}`;
+        };
+        
+        console.log('🎯 Resolved URL:', getThingsBoardUrl());
+        
+        const resultDiv = document.createElement('div');
+        resultDiv.className = 'env-var';
+        resultDiv.innerHTML = `<strong>🎯 Resolved ThingsBoard URL:</strong> <span class="value">${getThingsBoardUrl()}</span>`;
+        container.appendChild(resultDiv);
+    </script>
+</body>
+</html>

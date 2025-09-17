@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#1976d2" />
+    <meta name="msapplication-TileColor" content="#1976d2" />
+    
+    <!-- Apple PWA support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="TB Dashboard" />
+    
+    <!-- Preconnect to external domains for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- DNS prefetch for potential external resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    
+    <!-- Security headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    
+    <!-- SEO and description -->
+    <meta name="description" content="Production-grade HylectrixE React Dashboard for IoT device management" />
+    <meta name="keywords" content="HylectrixE, IoT, Dashboard, Device Management, React" />
+    <meta name="author" content="HylectrixE Dashboard" />
+    
+    <title>HylectrixE Dashboard</title>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Loading fallback -->
+      <div style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: #666;
+      ">
+        <div style="text-align: center;">
+          <div style="
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1976d2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+          "></div>
+          <div>Loading HylectrixE Dashboard...</div>
+        </div>
+      </div>
+      
+      <style>
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      </style>
+    </div>
+    
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Fallback for browsers without module support -->
+    <script nomodule>
+      document.getElementById('root').innerHTML = 
+        '<div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">' +
+        '<h2>Browser Not Supported</h2>' +
+        '<p>This application requires a modern browser with ES6 module support.</p>' +
+        '<p>Please update your browser to the latest version.</p>' +
+        '</div>';
+    </script>
+  </body>
+</html>

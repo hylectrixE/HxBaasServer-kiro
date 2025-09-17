@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Debug Test</title>
+</head>
+<body>
+    <h1>ThingsBoard Dashboard Embedding Test</h1>
+    
+    <h2>Test 1: Direct Dashboard Link</h2>
+    <p><a href="http://localhost:8080/dashboard/a2414400-90d7-11f0-b86c-4baf6890726e" target="_blank">Open Dashboard Directly</a></p>
+    
+    <h2>Test 2: Dashboard in iframe (no JWT)</h2>
+    <iframe 
+        src="http://localhost:8080/dashboard/a2414400-90d7-11f0-b86c-4baf6890726e" 
+        width="100%" 
+        height="600px"
+        style="border: 1px solid #ccc;">
+    </iframe>
+    
+    <h2>Test 3: Dashboard in iframe (with JWT)</h2>
+    <iframe 
+        id="jwt-iframe"
+        width="100%" 
+        height="600px"
+        style="border: 1px solid #ccc;">
+    </iframe>
+    
+    <script>
+        // Get JWT token from localStorage (if available)
+        const token = localStorage.getItem('tb_auth_token');
+        if (token) {
+            const jwtIframe = document.getElementById('jwt-iframe');
+            jwtIframe.src = `http://localhost:8080/dashboard/a2414400-90d7-11f0-b86c-4baf6890726e?jwt=${encodeURIComponent(token)}`;
+            console.log('JWT Token:', token);
+        } else {
+            console.log('No JWT token found in localStorage');
+        }
+    </script>
+</body>
+</html>
